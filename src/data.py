@@ -46,6 +46,12 @@ SYNONYMS = {
 }
 
 
+# Genre tags used to give each book one main genre
+GENRES = ["fantasy", "romance", "mystery", "thriller", "science-fiction", "horror",
+          "historical-fiction", "young-adult", "classics", "non-fiction", "biography",
+          "poetry", "childrens", "graphic-novels", "contemporary"]
+
+
 def clean_books():
     books = pd.read_csv(RAW / "books.csv")
     books["original_title"] = books["original_title"].fillna(books["title"])
@@ -95,6 +101,18 @@ def clean_tags(books, top_n=20, min_books=10):
     return bt[["book_id", "tag_name", "count"]]
 
 
+def add_genre_and_text(books, tags):
+    """genre = the book's most-used genre tag; tag_text = all its tags as one text."""
+    g = (tags[tags["tag_name"].isin(GENRES)]
+         .sort_values("count", ascending=False)
+         .drop_duplicates("book_id")
+         .set_index("book_id")["tag_name"])
+    books["genre"] = books["book_id"].map(g).fillna("other")
+    text = tags.groupby("book_id")["tag_name"].apply(" ".join)
+    books["tag_text"] = books["book_id"].map(text).fillna("")
+    return books
+
+
 def clean_ratings():
     ratings = pd.read_csv(RAW / "ratings.csv")
     return ratings.drop_duplicates(["user_id", "book_id"])
@@ -104,6 +122,7 @@ def main():
     PROCESSED.mkdir(parents=True, exist_ok=True)
     books = clean_books()
     tags = clean_tags(books)
+    books = add_genre_and_text(books, tags)
     ratings = clean_ratings()
     books.to_parquet(PROCESSED / "books.parquet", index=False)
     tags.to_parquet(PROCESSED / "book_tags.parquet", index=False)
