@@ -13,7 +13,11 @@ JUNK = re.compile(
     r"audio|audible|default|wish|have|buy|tbr|shelf|^my-|bookclub|book-club|^\d{4}|"
     r"abandon|dnf|did-not|stars|finished|^books?$|borrowed|gave-up|download|"
     r"finish|maybe|unread|reread|fave|must-read|on-hold|listened|review|netgalley|first-reads|"
-    r"paperback|hardcover|^arc$|nook|calibre|book-group|for-school|rory-gilmore"
+    r"paperback|hardcover|^arc$|nook|calibre|book-group|for-school|rory-gilmore|"
+    # shelf tags found in the exploration notebook that the rules above missed
+    r"toread|done-reading|^done$|purchased|completed|^mine$|^favs?$|"
+    # vague labels that say nothing about the book
+    r"^misc$|^general$|^other$"
 )
 
 # Different spellings of the same theme -> one tag
