@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 130" role="img" aria-label="BookMatch">
+  <defs>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5C4A3A" flood-opacity=".18"/>
+    </filter>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6EEE1"/><stop offset=".55" stop-color="#F1E6D4"/><stop offset="1" stop-color="#EADCC6"/>
+    </linearGradient>
+  </defs>
+  <!-- board: scalloped top and bottom, rounded ends -->
+  <path filter="url(#soft)" fill="url(#board)" stroke="#D9C9B0" stroke-width="1"
+        d="M34 34 C70 30 110 12 170 10 C230 12 270 30 306 34 C326 38 334 52 332 66 C334 80 326 94 306 98
+           C276 100 248 108 218 112 C200 114 188 104 170 114 C152 104 140 114 122 112 C92 108 64 100 34 98
+           C14 94 6 80 8 66 C6 52 14 38 34 34 Z"/>
+  <!-- painted blue ribbon lines -->
+  <path fill="none" stroke="#8FA9C2" stroke-width="3.2" stroke-linecap="round"
+        d="M40 44 C78 40 116 24 170 22 C224 24 262 40 300 44"/>
+  <path fill="none" stroke="#8FA9C2" stroke-width="3.2" stroke-linecap="round"
+        d="M40 90 C70 92 98 98 124 101 C142 103 154 96 170 103 C186 96 198 103 216 101 C242 98 270 92 300 90"/>
+  <!-- little curls at the ends -->
+  <path fill="none" stroke="#8FA9C2" stroke-width="2.6" stroke-linecap="round"
+        d="M40 44 C26 46 20 56 24 64 C28 72 40 70 40 62 C40 56 33 55 31 60"/>
+  <path fill="none" stroke="#8FA9C2" stroke-width="2.6" stroke-linecap="round"
+        d="M300 44 C314 46 320 56 316 64 C312 72 300 70 300 62 C300 56 307 55 309 60"/>
+  <!-- hand-painted lettering: darker edge under the main colour gives a brushed depth -->
+  <text x="170" y="80" text-anchor="middle" font-family="Yesteryear, 'Lobster', cursive" font-size="52"
+        fill="#7E2F27" opacity=".55" transform="translate(1.2 1.6)">BookMatch</text>
+  <text x="170" y="80" text-anchor="middle" font-family="Yesteryear, 'Lobster', cursive" font-size="52"
+        fill="#A8473B">BookMatch</text>
+</svg>

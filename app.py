@@ -1,0 +1,35 @@
+"""BookMatch – entry point. Run with: streamlit run app.py"""
+from pathlib import Path
+
+import streamlit as st
+
+from ui import init_state, load_css
+
+st.set_page_config(page_title="BookMatch | Find your next story", page_icon="📖", layout="wide")
+load_css()
+init_state()
+
+pages = [
+    st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
+    st.Page("views/discover.py", title="Discover", icon=":material/search:"),
+    st.Page("views/favourites.py", title="My favourites", icon=":material/favorite:"),
+    st.Page("views/recommendations.py", title="Recommendations", icon=":material/auto_awesome:"),
+    st.Page("views/why_this_book.py", title="Why this book?", icon=":material/lightbulb:"),
+    st.Page("views/bookshelf.py", title="My bookshelf", icon=":material/shelves:"),
+]
+
+# Painted shop sign for the sidebar; falls back to the plain title if the file is missing
+SIGN_FILE = Path(__file__).parent / "assets" / "sign.svg"
+if SIGN_FILE.exists():
+    title_html = f'<div class="shop-sign">{SIGN_FILE.read_text(encoding="utf-8").replace(chr(10), " ")}</div>'
+else:
+    title_html = '<h2 style="margin-bottom:0">BookMatch</h2>'
+
+with st.sidebar:
+    st.markdown(
+        title_html + '<p class="muted" style="font-size:.95rem">A quieter way to find your next read.</p>',
+        unsafe_allow_html=True,
+    )
+    st.divider()
+
+st.navigation(pages).run()

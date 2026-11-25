@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Yesteryear&family=Caveat:wght@500;600;700&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #F4EFE6;
+  --paper: #FBF8F2;
+  --burgundy: #762F3D;
+  --burgundy-dark: #5D2430;
+  --navy: #243C54;
+  --sand: #D7BFA5;
+  --ink: #30332E;
+  --muted: #77736D;
+  --border: rgba(36, 60, 84, 0.14);
+}
+
+html, body, [class*="css"], p, li, label, input, textarea, button, .stMarkdown { font-family: 'DM Sans', sans-serif; }
+.stApp {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(104,83,60,.055) .55px, transparent .55px), linear-gradient(115deg, rgba(255,255,255,.18), transparent 48%);
+  background-size: 5px 5px, 100% 100%;
+  color: var(--ink);
+}
+.block-container { padding-top: 3.2rem; padding-bottom: 4rem; max-width: 1220px; }
+[data-testid="stSidebar"] { background: #EDE5D9; border-right: 1px solid var(--border); }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 { font-family: 'Cormorant Garamond', serif !important; color: var(--burgundy); font-size: 2rem; }
+[data-testid="stSidebar"] p { color: var(--muted); }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] { border-radius: 8px; }
+
+h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif !important; color: var(--navy); font-weight: 600 !important; letter-spacing: -0.02em; }
+h1 { font-size: 3.8rem !important; line-height: .98 !important; }
+h2 { font-size: 2.3rem !important; line-height: 1.05 !important; }
+h3 { font-size: 1.65rem !important; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeUp .65s ease both; }
+.eyebrow, .home-kicker { color: var(--burgundy); font-size: .7rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; margin-bottom: .65rem; }
+.lead { font-size: 1.02rem; color: #5F6870; max-width: 42rem; line-height: 1.8; }
+.muted { color: var(--muted); font-size: .82rem; }
+
+/* Homepage: watercolor first, words like a note in a reader's journal. */
+.home-kicker { text-align: center; margin: .2rem 0 1rem; }
+[data-testid="stImage"] { margin-bottom: .4rem; }
+[data-testid="stImage"] img { border-radius: 3px; filter: saturate(.88) contrast(.96); }
+.home-intro { max-width: 850px; margin: 1.3rem auto 1rem; padding: 1.2rem 1.6rem 1rem; text-align: center; }
+.home-title { font-family: 'Cormorant Garamond', serif; color: var(--navy); font-size: clamp(3rem, 6vw, 5rem); font-weight: 600; letter-spacing: -.04em; line-height: .91; margin: .2rem 0 1.1rem; }
+.home-copy { max-width: 700px; margin: 0 auto; color: #626B70; font-size: 1rem; line-height: 1.85; }
+.handwritten-note, .page-handnote { font-family: 'Caveat', cursive !important; color: var(--burgundy); font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
+.home-intro .handwritten-note { display: inline-block; margin-top: 1rem; transform: rotate(-1.3deg); }
+.page-heading { padding-bottom: .6rem; }
+.page-handnote { display: inline-block; margin-top: .35rem; font-size: 1.55rem; transform: rotate(-1deg); }
+.closing-note { display:flex; align-items:center; justify-content:center; gap:1rem; border-top:1px solid var(--border); margin-top:2rem; padding:1.5rem .5rem .5rem; }
+.closing-note .handwritten-note { font-size:2rem; transform:rotate(-1.5deg); }
+.closing-flourish { color:var(--sand); font-size:1.6rem; }
+
+.section-kicker { color: var(--burgundy); font-size: .68rem; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; }
+.section-heading { font-family: 'Cormorant Garamond', serif; color: var(--navy); font-size: 2.4rem; line-height: 1; margin: .25rem 0 .4rem; }
+.editorial-note { border-left: 2px solid var(--sand); padding: .2rem 0 .2rem 1rem; color: var(--muted); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; }
+
+/* Book covers and cards */
+.cover { aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; padding: 1rem .8rem; display:flex; flex-direction:column; justify-content:space-between; color:var(--cream); box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 8px 18px rgba(36,60,84,.16); overflow:hidden; }
+.cover img { width:100%; height:100%; object-fit:cover; }
+.cover.has-img { padding:0; }
+.cover-title { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; line-height:1.1; }
+.cover-author { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+.book-card { background:rgba(251,248,242,.88); border:1px solid var(--border); border-radius:4px; padding:.85rem; margin-bottom:.5rem; transition:transform .25s ease, box-shadow .25s ease; animation:fadeUp .6s ease both; }
+.book-card:hover { transform:translateY(-4px); box-shadow:0 12px 25px rgba(36,60,84,.11); }
+.card-title { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:var(--navy); margin-top:.7rem; line-height:1.12; }
+.card-meta { color:var(--muted); font-size:.76rem; }
+.match { display:inline-block; background:var(--burgundy); color:var(--cream); font-size:.72rem; font-weight:700; padding:.2rem .65rem; border-radius:999px; margin-top:.45rem; }
+.chip { display:inline-block; background:var(--sand); color:var(--navy); font-size:.75rem; padding:.2rem .65rem; border-radius:999px; margin:.15rem .2rem .15rem 0; }
+.chip.shared { background:var(--navy); color:var(--cream); }
+.bar { height:8px; background:#E6DCCD; border-radius:999px; overflow:hidden; }
+.bar > div { height:100%; background:var(--burgundy); border-radius:999px; }
+.empty { border:1px dashed var(--sand); border-radius:5px; padding:2.5rem; text-align:center; color:var(--muted); background:rgba(251,248,242,.5); }
+
+.stButton > button { border-radius:999px; border:1px solid var(--border); min-height:2.65rem; transition:all .2s ease; font-weight:600; }
+.stButton > button[kind="primary"] { background:var(--burgundy); border-color:var(--burgundy); color:var(--cream); }
+.stButton > button:hover { border-color:var(--burgundy); color:var(--burgundy); }
+.stButton > button[kind="primary"]:hover { color:var(--cream); background:var(--burgundy-dark); border-color:var(--burgundy-dark); }
+[data-testid="stTextInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"] > div { background:var(--paper); border-color:var(--border); }
+hr { border-color:var(--border) !important; }
+@media (max-width: 700px) { h1 { font-size:3rem !important; } .home-intro { padding:1rem .3rem; } .home-title { font-size:3.2rem; } .handwritten-note { font-size:1.5rem; } }
+
+/* markdown text was falling back to streamlit font */
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { font-family:'DM Sans',sans-serif !important; }
+
+/* ---------- home hero ---------- */
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+.hh-panel, .hero-panel { padding: 2.6rem 2.4rem 2.2rem; border:1px solid var(--border); border-radius:5px; animation:fadeIn .8s ease both; transition: transform .35s ease, box-shadow .35s ease;
+  background: radial-gradient(rgba(118,47,61,.035) 1px, transparent 1px) 0 0/6px 6px, radial-gradient(rgba(36,60,84,.03) 1px, transparent 1px) 3px 3px/9px 9px, linear-gradient(160deg, #FBF8F2 0%, #F3ECDF 100%); }
+.hh-panel:hover, .hero-panel:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(36,60,84,.10); }
+.hh-kicker, .hero-kicker { color:var(--burgundy); text-transform:uppercase; letter-spacing:.2em; font-size:.68rem; font-weight:700; }
+.hh-title, .hero-title { font-family:'Cormorant Garamond',serif; color:var(--navy); font-size:clamp(3rem, 5vw, 4.6rem); font-weight:600; line-height:.92; letter-spacing:-.04em; margin:1rem 0 1.2rem; }
+[data-testid="stMarkdownContainer"] .hh-copy, .hh-copy, [data-testid="stMarkdownContainer"] .hero-copy, .hero-copy { color:#5F6870; font-size:1rem; line-height:1.8; max-width:30rem; margin:0; }
+.hh-rule, .hero-rule { width:3.2rem; height:2px; background:var(--burgundy); margin:1.6rem 0 1.8rem; }
+
+/* handwritten quote on old paper, dark brown ink */
+.hh-note, .paper-note { position:relative; display:inline-block; max-width:24rem; padding:1.6rem 1.8rem 1.1rem; transform:rotate(-2deg); border-radius:2px 6px 3px 5px; transition: transform .35s ease, box-shadow .35s ease;
+  background: radial-gradient(circle at 88% 18%, rgba(150,110,60,.16) 0 16%, transparent 38%), radial-gradient(circle at 8% 92%, rgba(120,80,40,.10) 0 12%, transparent 34%), linear-gradient(135deg, #F1E6CE 0%, #E8D8B6 60%, #DCC8A0 100%);
+  box-shadow: 0 8px 18px rgba(36,60,84,.14), inset 0 0 38px rgba(120,85,40,.16); }
+.hh-note:before, .paper-note:before { content:''; position:absolute; top:-11px; left:50%; width:84px; height:24px; transform:translateX(-50%) rotate(3deg); background:rgba(215,191,165,.8); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.hh-note:hover, .paper-note:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 14px 28px rgba(36,60,84,.18), inset 0 0 38px rgba(120,85,40,.16); }
+[data-testid="stMarkdownContainer"] .hh-quote, .hh-quote, [data-testid="stMarkdownContainer"] .paper-note p, .paper-note p { font-family:'Caveat',cursive !important; font-size:2.35rem; line-height:1.05; font-weight:600; color:#4A3426; margin:0; }
+.hh-sign, .paper-note .sign { font-family:'IM Fell English',serif !important; font-style:italic; font-size:1rem; color:#5C4A3A; text-align:right; margin-top:.5rem; }
+
+/* watercolor as a framed print */
+.hh-print, .hero-print { margin:0; background:var(--paper); padding:14px 14px 10px; border:1px solid var(--border); border-radius:4px; box-shadow:0 12px 26px rgba(36,60,84,.10); transform:rotate(.8deg); animation:fadeIn .9s ease both; transition: transform .35s ease; }
+.hh-print:hover, .hero-print:hover { transform: rotate(0deg); }
+.hh-print img, .hero-print img { width:100%; height:520px; object-fit:cover; display:block; border-radius:2px; filter: saturate(.88) contrast(.96); }
+.hh-print figcaption, .hero-print figcaption { text-align:center; font-family:'IM Fell English',serif; font-style:italic; font-size:1.05rem; color:var(--muted); margin-top:.6rem; }
+
+/* closing line in the same hand and colour as the quote */
+.closing-note .handwritten-note { color:#4A3426; }
+
+/* buttons: never cut the label; hide streamlit's fullscreen button on images */
+.stButton > button p { white-space: nowrap; }
+[data-testid="StyledFullScreenButton"], [data-testid="stElementToolbar"] { display:none !important; }
