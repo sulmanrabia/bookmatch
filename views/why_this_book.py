@@ -1,6 +1,6 @@
 import streamlit as st
 
-from ui import BOOKS, BOOKS_BY_ID, cover_html, page_header, similarity
+from ui import BOOKS, BOOKS_BY_ID, cover_html, find_book_html, page_header, similarity
 
 page_header("Why this book?", "How the match was made",
             "Recommendations come from two places: readers with a similar taste, and the themes the books share.")
@@ -46,3 +46,7 @@ with mid:
         f"</div>",
         unsafe_allow_html=True,
     )
+
+# Where the recommended book can be read or listened to
+st.write("")
+st.markdown(find_book_html(rec), unsafe_allow_html=True)

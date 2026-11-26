@@ -1,5 +1,6 @@
 ,hit rate@10,precision@10
 Popularity,0.155,0.018
+Popularity (most liked),0.426,0.075
 Content (tags),0.537,0.094
 Content (tags + subjects),0.588,0.115
 Collaborative filtering,0.801,0.22

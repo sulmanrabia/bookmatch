@@ -14,13 +14,25 @@
 
 html, body, [class*="css"], p, li, label, input, textarea, button, .stMarkdown { font-family: 'DM Sans', sans-serif; }
 .stApp {
-  background-color: var(--cream);
-  background-image: radial-gradient(rgba(104,83,60,.055) .55px, transparent .55px), linear-gradient(115deg, rgba(255,255,255,.18), transparent 48%);
-  background-size: 5px 5px, 100% 100%;
+  background-color: #F3ECDF;
+  /* aged paper: a few faint foxing spots, fine speckle, paper fibres and darker edges */
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(150,110,60,.07) 0 6%, transparent 14%),
+    radial-gradient(circle at 86% 64%, rgba(150,110,60,.06) 0 5%, transparent 12%),
+    radial-gradient(circle at 40% 92%, rgba(120,85,40,.05) 0 4%, transparent 10%),
+    radial-gradient(rgba(104,83,60,.07) .6px, transparent .6px),
+    repeating-linear-gradient(97deg, rgba(120,90,50,.018) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(120,85,40,.10) 100%);
+  background-size: auto, auto, auto, 5px 5px, auto, auto;
+  background-attachment: fixed;
   color: var(--ink);
 }
 .block-container { padding-top: 3.2rem; padding-bottom: 4rem; max-width: 1220px; }
-[data-testid="stSidebar"] { background: #EDE5D9; border-right: 1px solid var(--border); }
+/* the top bar is transparent, so the paper texture runs to the very top of the page */
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stSidebar"] { background: #FFFBF3; border-right: 1px solid rgba(36,60,84,.12); }
+/* the painted sign at the top of the menu */
+.shop-sign svg { display:block; width:226px; max-width:100%; height:auto; margin:0 auto; transform:rotate(-1.5deg); }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 { font-family: 'Cormorant Garamond', serif !important; color: var(--burgundy); font-size: 2rem; }
 [data-testid="stSidebar"] p { color: var(--muted); }
 [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] { border-radius: 8px; }
@@ -111,6 +123,113 @@ hr { border-color:var(--border) !important; }
 /* closing line in the same hand and colour as the quote */
 .closing-note .handwritten-note { color:#4A3426; }
 
-/* buttons: never cut the label; hide streamlit's fullscreen button on images */
-.stButton > button p { white-space: nowrap; }
+/* buttons: long labels wrap onto a second line instead of being cut off with "…";
+   hide streamlit's fullscreen button on images */
+.stButton > button p { white-space: normal; line-height: 1.25; }
 [data-testid="StyledFullScreenButton"], [data-testid="stElementToolbar"] { display:none !important; }
+
+/* ---------- sidebar menu ---------- */
+/* a book serif in deep ink, a soft hover, and a burgundy marker on the current page */
+[data-testid="stSidebarNav"] { padding-top: .5rem; }
+/* show the sign and tagline above the menu (Streamlit puts the menu first by default) */
+[data-testid="stSidebarContent"] { display: flex; flex-direction: column; }
+[data-testid="stSidebarHeader"] { order: -2; }
+[data-testid="stSidebarUserContent"] { order: -1; padding-bottom: 0 !important; }
+[data-testid="stSidebarNavLink"] { margin: 2px 0 !important; padding: .6rem .85rem !important; border-radius: 8px !important; transition: background .15s ease; }
+/* the label is a <p> inside span[label]; the icon is a separate span and keeps its icon font */
+[data-testid="stSidebarNavLink"] span[label] p { font-family: 'Cormorant Garamond', serif !important; font-size: 1.32rem !important; font-weight: 600 !important; color: #16263A !important; letter-spacing: .01em; line-height: 1.2; }
+[data-testid="stSidebarNavLink"] [data-testid="stIconMaterial"] { font-size: 1.35rem !important; color: #16263A !important; opacity: .85; }
+[data-testid="stSidebarNavLink"]:hover { background: rgba(118,47,61,.07) !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: #E2D4BD !important; box-shadow: inset 4px 0 0 #5D2430; }
+[data-testid="stSidebarNavLink"][aria-current="page"] span[label] p,
+[data-testid="stSidebarNavLink"][aria-current="page"] [data-testid="stIconMaterial"] { color: #5D2430 !important; opacity: 1; }
+
+/* ---------- homepage: a page from a reading journal ---------- */
+.journal-top { position:relative; min-height:64px; padding-top:.4rem; }
+.journal-flower { position:absolute; right:calc(25% - 85px); top:-30px; width:160px; height:240px; overflow:hidden; z-index:0; pointer-events:none; }
+.journal-flower img { width:160px; height:446px; display:block; }
+
+/* the hero text sits on a lined notebook page with a burgundy margin line */
+.st-key-hero_sheet { position:relative; padding:44px 40px 40px 52px !important; border:1px solid rgba(120,90,50,.18); border-radius:3px 6px 4px 5px;
+  box-shadow:0 1px 0 #E6DCC8, 0 10px 24px rgba(74,52,38,.08); background-color:#FBF7EE;
+  background-image: linear-gradient(90deg, transparent 29px, rgba(118,47,61,.18) 29px 30px, transparent 30px),
+    repeating-linear-gradient(transparent 0 33px, rgba(36,60,84,.06) 33px 34px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(140,100,50,.09) 100%); }
+.st-key-hero_sheet .hero-title { margin-top:0; font-size:clamp(2.7rem, 3.6vw, 3.9rem); }
+.hand-underline { display:block; margin:18px 0 6px; }
+/* hero buttons: whole words only, never a lone letter on its own line */
+.st-key-hero_buttons { flex-direction:row !important; flex-wrap:wrap; gap:.7rem !important; }
+.st-key-hero_buttons [data-testid="stElementContainer"] { width:auto !important; }
+.st-key-hero_buttons .stButton > button { padding:.55rem 1.1rem; }
+.st-key-hero_buttons .stButton > button p { white-space:nowrap; font-size:.95rem; }
+.st-key-hero_sheet .paper-note { margin:22px 0 0 10px; }
+.hero-print { position:relative; z-index:1; transform:rotate(.5deg); margin-top:78px; }
+
+/* mood section */
+.hand-divider { display:block; width:100%; height:14px; margin:3.5rem 0 1.8rem; }
+.mood-intro { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:.8rem; margin-bottom:1.4rem; }
+.mood-intro .section-heading { font-size:3rem; font-weight:600; letter-spacing:-.02em; }
+.mood-intro .muted { font-size:1rem; color:#5F5B55; margin:0; }
+.mood-hint { font-family:'Caveat',cursive; font-size:1.55rem; color:#8A3A47; transform:rotate(-3deg); margin-right:1.2rem; }
+
+/* each mood is an index card; an invisible button covers the card so the whole card is clickable */
+[class*="st-key-moodcard_"] { position:relative; height:100%; }
+/* equal heights: every wrapper between the row of columns and the card stretches to the tallest card */
+[data-testid="stHorizontalBlock"]:has([class*="st-key-moodcard_"]) { align-items:stretch; }
+[data-testid="stColumn"]:has([class*="st-key-moodcard_"]) > [data-testid="stVerticalBlock"],
+[data-testid="stColumn"]:has([class*="st-key-moodcard_"]) [data-testid="stLayoutWrapper"],
+[class*="st-key-moodcard_"] > [data-testid="stElementContainer"]:first-child,
+[class*="st-key-moodcard_"] [data-testid="stMarkdown"],
+[class*="st-key-moodcard_"] [data-testid="stMarkdown"] > div,
+[class*="st-key-moodcard_"] [data-testid="stMarkdownContainer"] { height:100%; }
+[class*="st-key-moodcard_"] [data-testid="stElementContainer"]:has(.stButton) { position:absolute; inset:0; z-index:4; margin:0; }
+[class*="st-key-moodcard_"] .stButton, [class*="st-key-moodcard_"] .stButton button { width:100%; height:100%; }
+[class*="st-key-moodcard_"] .stButton button { opacity:0; cursor:pointer; }
+.mood-card { position:relative; box-sizing:border-box; height:100%; min-height:250px; padding:30px 22px 26px; border:1px solid rgba(74,52,38,.16); border-radius:4px 8px 5px 7px;
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(74,52,38,.07) 27px 28px), radial-gradient(ellipse at center, transparent 55%, rgba(120,85,40,.12) 100%);
+  box-shadow:0 6px 14px rgba(74,52,38,.10); transition:transform .3s ease, box-shadow .3s ease; }
+[class*="st-key-moodcard_"]:hover .mood-card { transform:translateY(-4px); box-shadow:0 18px 30px rgba(74,52,38,.16); }
+[class*="st-key-moodcard_"]:has(button:focus-visible) .mood-card { outline:2px solid var(--burgundy); outline-offset:3px; }
+.mood-card.chosen { box-shadow:0 12px 24px rgba(74,52,38,.16); }   /* same position as the others; the ribbon marks it */
+.mood-card.chosen .mood-head { padding-right:26px; }   /* keep the title clear of the bow */
+.mood-head { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.mood-icon { flex:none; width:46px; height:46px; border-radius:50%; border:1.5px dashed currentColor; display:inline-flex; align-items:center; justify-content:center; }
+.mood-title { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.45rem; line-height:1.05; }
+.mood-blurb { margin-top:14px; font-size:.9rem; line-height:1.55; color:#4A463F; }
+/* the chosen card: a ribbon tied across the corner, with a bow */
+.mood-ribbon { position:absolute; top:0; right:0; width:80px; height:80px; overflow:hidden; border-radius:0 8px 0 0; pointer-events:none; }
+.mood-ribbon span { position:absolute; top:8px; right:-54px; width:140px; height:13px; transform:rotate(45deg); box-shadow:0 2px 3px rgba(74,52,38,.18);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 5px); }
+.mood-bow { position:absolute; top:-6px; right:-6px; width:46px; height:43px; pointer-events:none; filter:drop-shadow(0 2px 2px rgba(74,52,38,.22)); }
+
+/* the books for a mood sit on a sheet of paper */
+.st-key-mood_shelf { margin-top:2.2rem; padding:30px 32px 34px !important; border:1px solid rgba(120,90,50,.16); border-radius:4px; box-shadow:0 10px 24px rgba(74,52,38,.07);
+  background-color:#FBF7EE; background-image: radial-gradient(rgba(104,83,60,.05) .6px, transparent .6px), radial-gradient(ellipse at center, transparent 62%, rgba(140,100,50,.09) 100%);
+  background-size:6px 6px, auto; }
+.closing-note { border-top:1px dashed rgba(120,90,50,.3); margin-top:4rem; }
+
+/* ---------- where to read or listen ---------- */
+.card-link { display:inline-block; margin-top:.35rem; font-size:.74rem; color:var(--burgundy) !important; text-decoration:none; border-bottom:1px dotted rgba(118,47,61,.45); }
+.card-link:hover { border-bottom-style:solid; }
+.find-book { margin-top:1.5rem; padding:1.6rem 1.8rem 1.8rem; border:1px solid rgba(120,90,50,.16); border-radius:4px; background-color:#FBF7EE;
+  background-image: radial-gradient(rgba(104,83,60,.05) .6px, transparent .6px), radial-gradient(ellipse at center, transparent 62%, rgba(140,100,50,.09) 100%);
+  background-size:6px 6px, auto; box-shadow:0 10px 24px rgba(74,52,38,.07); }
+.find-links { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:.9rem; }
+.find-link { display:flex; flex-direction:column; gap:.25rem; padding:.85rem 1rem; border:1px solid rgba(36,60,84,.14); border-radius:6px; background:#FFFDF8; text-decoration:none !important; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.find-link:hover { transform:translateY(-2px); border-color:var(--burgundy); box-shadow:0 8px 16px rgba(74,52,38,.10); }
+.find-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:var(--navy); }
+.find-note { font-size:.8rem; line-height:1.45; color:#5F5B55; }
+
+/* ---------- book cards: equal height in every row, buttons lined up at the bottom ---------- */
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-bookcard_"]) { align-items:stretch; }
+[data-testid="stColumn"]:has([class*="st-key-bookcard_"]) > [data-testid="stVerticalBlock"] { height:100%; }
+[data-testid="stColumn"]:has([class*="st-key-bookcard_"]) > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:has([class*="st-key-bookcard_"]) { flex:1 1 auto; display:flex; flex-direction:column; }
+[class*="st-key-bookcard_"] { flex:1 1 auto; }
+[class*="st-key-bookcard_"] > [data-testid="stElementContainer"]:first-child { flex:1 1 auto; }
+[class*="st-key-bookcard_"] > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdown"],
+[class*="st-key-bookcard_"] > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdown"] > div,
+[class*="st-key-bookcard_"] > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdownContainer"] { height:100%; }
+[class*="st-key-bookcard_"] .book-card { height:100%; box-sizing:border-box; margin-bottom:0; display:flex; flex-direction:column; }
+[class*="st-key-bookcard_"] .card-link { margin-top:auto; padding-top:.5rem; align-self:flex-start; }
+[class*="st-key-bookcard_"] .book-card .cover { flex:none; }          /* every cover keeps its full 2:3 size */
+[class*="st-key-bookcard_"] .book-card .match { align-self:flex-start; } /* the match badge stays a small pill */
