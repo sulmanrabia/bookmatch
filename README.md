@@ -1,4 +1,4 @@
-# BookMatch – a quieter way to find your next 
+# BookMatch ( a quieter way to find your next )
 A book recommender with listening links
 
 BookMatch is a book recommender built for the machine learning purpose. It answers two questions: can it be predicted whether a reader will like a book, and which way of recommending books works best? The work is done in four Jupyter notebooks, and the results are used in a Streamlit app where a reader picks a few favourite books, or a reading mood, and gets personal suggestions with an explanation of why each book was chosen.
