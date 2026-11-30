@@ -1,4 +1,4 @@
-# BookMatch ( a quieter way to find your next )
+# BookMatch (a quieter way to find your next book)
 A book recommender with listening links
 
 
