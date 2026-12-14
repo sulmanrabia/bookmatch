@@ -33,6 +33,6 @@ with st.sidebar:
     st.divider()
 
 st.navigation(pages).run()
-stst.caption("© 2026 Rabi. My original images may not be reused without permission. "
+st.caption("© 2026 Rabi. My original images may not be reused without permission. "
            "BookMatch is a non-commercial student project. "
            "Book covers belong to their respective owners.")
