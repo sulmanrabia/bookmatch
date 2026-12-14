@@ -27,9 +27,17 @@ else:
 
 with st.sidebar:
     st.markdown(
-        title_html + '<p class="muted" style="font-size:.95rem">A quieter way to find your next read.</p>',
+        "<style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');</style>",
         unsafe_allow_html=True,
     )
+    tagline_html = (
+        '<p style="font-family:Caveat,cursive !important; font-size:1.55rem !important; '
+        'color:#762F3D !important; text-align:center; transform:rotate(-2deg);">'
+        '<span style="background:linear-gradient(transparent 55%, #D7BFA5 55%, '
+        '#D7BFA5 90%, transparent 90%); padding:0 4px;">'
+        'A quieter way to find your next read.</span></p>'
+    )
+    st.markdown(title_html + tagline_html, unsafe_allow_html=True)
     st.divider()
 
 st.navigation(pages).run()
