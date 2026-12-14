@@ -31,10 +31,10 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
     tagline_html = (
-        '<p style="font-family:Caveat,cursive !important; font-size:1.55rem !important; '
-        'color:#762F3D !important; text-align:center; transform:rotate(-2deg);">'
-        '<span style="background:linear-gradient(transparent 55%, #D7BFA5 55%, '
-        '#D7BFA5 90%, transparent 90%); padding:0 4px;">'
+        '<p style="text-align:center; transform:rotate(-3deg);">'
+        '<span style="font-family:Caveat,cursive !important; font-size:1.5rem !important; '
+        'color:#3B2A22 !important; '
+        'text-shadow:0 0 1px rgba(59,42,34,0.6), 0.4px 0.4px 0 rgba(59,42,34,0.35);">'
         'A quieter way to find your next read.</span></p>'
     )
     st.markdown(title_html + tagline_html, unsafe_allow_html=True)
