@@ -33,11 +33,6 @@ with st.sidebar:
     st.divider()
 
 st.navigation(pages).run()
-st.caption(
-    "BookMatch is a non-commercial student project. "
-    "Data: [goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k) "
-    "by Zygmunt Zając, "
-    "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), "
-    "processed for this app. "
-    "Cover images via Goodreads; rights belong to their owners."
-)
+stst.caption("© 2026 Rabi. My original images may not be reused without permission. "
+           "BookMatch is a non-commercial student project. "
+           "Book covers belong to their respective owners.")
