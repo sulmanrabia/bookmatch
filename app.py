@@ -27,16 +27,23 @@ else:
 
 with st.sidebar:
     st.markdown(
-        "<style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');</style>",
+        """
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
+        section[data-testid="stSidebar"] p.ink-tagline,
+        section[data-testid="stSidebar"] p.ink-tagline span {
+            font-family: 'Parisienne', cursive !important;
+            font-size: 1.45rem !important;
+            line-height: 1.4 !important;
+            color: #3B2A22 !important;
+            text-align: center;
+            text-shadow: 0 0 1px rgba(59,42,34,0.45);
+        }
+        </style>
+        """,
         unsafe_allow_html=True,
     )
-    tagline_html = (
-        '<p style="text-align:center; transform:rotate(-3deg);">'
-        '<span style="font-family:Caveat,cursive !important; font-size:1.5rem !important; '
-        'color:#3B2A22 !important; '
-        'text-shadow:0 0 1px rgba(59,42,34,0.6), 0.4px 0.4px 0 rgba(59,42,34,0.35);">'
-        'A quieter way to find your next read.</span></p>'
-    )
+    tagline_html = '<p class="ink-tagline">A quieter way to find your next read.</p>'
     st.markdown(title_html + tagline_html, unsafe_allow_html=True)
     st.divider()
 
