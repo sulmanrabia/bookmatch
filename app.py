@@ -33,6 +33,17 @@ with st.sidebar:
     st.divider()
 
 st.navigation(pages).run()
-st.caption("© 2026 Rabi. My original images may not be reused without permission. "
-           "BookMatch is a non-commercial student project. "
-           "Book covers belong to their respective owners.")
+st.markdown(
+    """
+    <div style="text-align:center; font-size:0.85rem; opacity:0.7;">
+    © 2026 Rabi. My original images may not be reused without permission.<br>
+    BookMatch is a non-commercial student project.
+    Book covers belong to their respective owners.<br>
+    Data: <a href="https://github.com/zygmuntz/goodbooks-10k">goodbooks-10k</a>
+    by Zygmunt Zając,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+    processed for this app.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
